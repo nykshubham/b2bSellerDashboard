@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sayzo</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Poppins and Inter fonts for a modern look -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+    <style>
+        body {
+            /* Full-page glass effect */
+            background-color: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px); /* For Safari support */
+            font-family: 'Inter', sans-serif;
+            color: #2e2e2e; /* Dark gray for primary text */
+            background-image: radial-gradient(1200px 600px at 10% -10%, rgba(83, 109, 254, 0.12), transparent 60%),
+                              radial-gradient(1000px 500px at 110% 10%, rgba(255, 64, 129, 0.10), transparent 60%),
+                              radial-gradient(800px 400px at 50% 120%, rgba(255, 112, 67, 0.08), transparent 60%);
+            background-attachment: fixed;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Subtle, modern shadow for a floating effect */
+        .card-shadow {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05),
+                        0 2px 4px rgba(0, 0, 0, 0.03);
+            border-radius: 1.5rem; /* 24px */
+        }
+        
+        /* New, vibrant gradient for headlines */
+        .gradient-text {
+            background: linear-gradient(90deg, #ff7043, #ff4081, #536dfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        /* Accent colors from the reference image */
+
+        .text-accent-gradient {
+            background: linear-gradient(90deg, #ff7043, #ff4081, #536dfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+        .bg-accent-blue { background-color: #111827; }
+        .bg-accent-blue:hover { background-color: #0b1220; }
+        .border-accent-blue { border-color: #808080; }
+
+        /* Custom colors for the form and challenge/solution sections */
+        .bg-challenge-red {
+            background-color: rgba(255, 112, 67, 0.1);
+            color: #ff7043;
+        }
+        .bg-solution-green {
+            background-color: rgba(102, 191, 142, 0.1);
+            color: #66bf8e;
+        }
+
+        /* Input field styling for light theme */
+        input[type="text"], input[type="tel"] {
+            background-color: #f7f9fc;
+            border-color: #e0e6ed;
+            color: #2e2e2e;
+        }
+        input[type="text"]::placeholder, input[type="tel"]::placeholder {
+            color: #8c8c8c; /* Placeholder text color */
+        }
+        input:focus {
+            background-color: #ffffff;
+            border-color: #536dfe;
+        }
+
+        /* General transition for hover effects */
+        .transition-transform {
+            transition-property: transform;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 300ms;
+        }
+
+        /* Card hover animation */
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08), 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Animations on scroll */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Delay for sequential animations */
+        .animate-delay-100 { transition-delay: 100ms; }
+        .animate-delay-200 { transition-delay: 200ms; }
+        .animate-delay-300 { transition-delay: 300ms; }
+        .animate-delay-400 { transition-delay: 400ms; }
+        .animate-delay-500 { transition-delay: 500ms; }
+        .animate-delay-600 { transition-delay: 600ms; }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Header/Navigation Section -->
+    <!-- The backdrop-blur-xl and bg-opacity-80 classes create the glass effect -->
+    <header class="sticky top-0 z-50 bg-white bg-opacity-80 backdrop-blur-xl shadow-sm border-b border-gray-200">
+        <nav class="max-w-screen-xl mx-auto px-6 py-4 flex justify-between items-center animate-on-scroll">
+            <a href="#" class="font-extrabold text-3xl tracking-tight text-sayzo-blue">Sayzo</a>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#" class="text-gray-600 hover:text-gray-900 transition-colors">Solutions</a>
+                <a href="#" class="text-gray-600 hover:text-gray-900 transition-colors">Pricing</a>
+                <a href="#" class="text-gray-600 hover:text-gray-900 transition-colors">Resources</a>
+                <a href="#" class="text-gray-600 hover:text-gray-900 transition-colors">Success Stories</a>
+                <a href="#" class="text-gray-600 hover:text-gray-900 transition-colors">Seller Login</a>
+                <button class="px-6 py-2.5 font-semibold rounded-full shadow-lg bg-white text-accent-gradient border-2 border-accent-blue transition-all duration-300 transform hover:scale-105">
+                    Get Started
+                </button>
+            </div>
+            
+            <!-- Mobile Menu Button - for a future implementation -->
+            <button class="md:hidden text-gray-600 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section with Headline, Video Placeholder, and Statistics -->
+        <section class="py-16 md:py-24 relative overflow-hidden">
+            <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+                <div class="absolute -top-28 -left-32 h-80 w-80 rounded-full blur-3xl opacity-40"
+                     style="background: radial-gradient(closest-side, rgba(83,109,254,0.35), transparent 70%);"></div>
+                <div class="absolute -bottom-24 -right-20 h-96 w-96 rounded-full blur-3xl opacity-40"
+                     style="background: radial-gradient(closest-side, rgba(255,64,129,0.30), transparent 70%);"></div>
+            </div>
+            <div class="max-w-screen-lg mx-auto px-6 text-center">
+                <span class="text-xs font-semibold text-gray-500 tracking-wider uppercase inline-block mb-4 animate-on-scroll animate-delay-100">India's Most Trusted B2B Platform</span>
+                <h1 class="text-3xl sm:text-4xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-8 animate-on-scroll animate-delay-200">
+                    From Factory to Buyer — <br class="hidden sm:block"> <span class="gradient-text">Faster, Safer, Smarter</span>
+                </h1>
+
+                <!-- Video Placeholder - replaced with Unsplash image -->
+                <div class="card-shadow w-full h-[350px] overflow-hidden rounded-2xl mb-8 animate-on-scroll animate-delay-300">
+                    <img src="https://i.pinimg.com/originals/83/52/39/8352391aecd2f7e11cf371a42c68dc48.gif" alt="Factory interior with workers and machinery" class="w-full h-full object-cover">
+                </div>
+
+                <p class="text-base md:text-lg text-gray-600 max-w-2xl mx-auto mb-10 animate-on-scroll animate-delay-400">
+                    India's verified B2B marketplace for manufacturers, distributors, and wholesalers. Join 50,000+ verified sellers growing their business with confidence.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 mb-8 animate-on-scroll animate-delay-450">
+                    <span class="px-3 py-1 text-xs font-semibold rounded-full bg-gray-100 text-gray-700 border border-gray-200">GST Verified Sellers</span>
+                    <span class="px-3 py-1 text-xs font-semibold rounded-full bg-gray-100 text-gray-700 border border-gray-200">Escrow & Net Terms</span>
+                    <span class="px-3 py-1 text-xs font-semibold rounded-full bg-gray-100 text-gray-700 border border-gray-200">PAN India Logistics</span>
+                    <span class="px-3 py-1 text-xs font-semibold rounded-full bg-gray-100 text-gray-700 border border-gray-200">Dedicated RM Support</span>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-16 animate-on-scroll animate-delay-500">
+                    <a href="#" class="px-8 py-3.5 text-white font-semibold rounded-full shadow-lg bg-gradient-to-r from-[#ff7043] via-[#ff4081] to-[#536dfe] hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                        Become a Verified Seller
+                    </a>
+                    <a href="#" class="px-8 py-3.5 font-semibold rounded-full border-2 border-accent-blue text-gray-800 hover:bg-accent-blue hover:text-white transition-all duration-300 transform hover:scale-105">
+                        See How It Works
+                    </a>
+                </div>
+
+                <!-- Stats Section -->
+                <div class="max-w-screen-xl mx-auto px-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center" id="stats-section">
+                        <!-- Stat 1 -->
+                        <div class="animate-on-scroll">
+                            <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-accent-blue mb-2 counter-value" data-target="50">0</h2>
+                            <p class="text-lg md:text-xl text-accent-gradient">Verified Sellers<span class="ml-1 text-accent-blue">+</span></p>
+                        </div>
+                        <!-- Stat 2 -->
+                        <div class="animate-on-scroll">
+                            <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-accent-blue mb-2 counter-value" data-target="500">0</h2>
+                            <p class="text-lg md:text-xl text-accent-gradient">Monthly GMV<span class="ml-1 text-accent-blue">Cr+</span></p>
+                        </div>
+                        <!-- Stat 3 -->
+                        <div class="animate-on-scroll">
+                            <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-accent-blue mb-2 counter-value" data-target="24">0</h2>
+                            <p class="text-lg md:text-xl text-accent-gradient">Verification<span class="ml-1 text-accent-blue">hours</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Application Form -->
+        <section class="py-16 md:py-24 bg-gray-50">
+            <div class="max-w-screen-xl mx-auto px-6 text-center">
+                <div class="text-center mb-12 animate-on-scroll">
+                    <span class="text-sm font-bold text-accent-gradient">
+                        <span class="text-lg">⭐</span> Get Started Today
+                    </span>
+                    <h2 class="text-3xl font-extrabold text-gray-900 mt-2">Get Verified in 24 Hours</h2>
+                    <p class="text-gray-600 mt-2">Free onboarding. No setup fee. Start selling immediately after verification.</p>
+                </div>
+                
+                <!-- Pricing Cards -->
+                <div class="flex justify-center flex-wrap gap-6 mb-12 animate-on-scroll animate-delay-200">
+                    <div class="p-6 card-shadow bg-white text-center transition-all duration-300 card-hover">
+                        <h3 class="text-2xl font-bold text-accent-blue mb-1">FREE</h3>
+                        <p class="text-gray-600 text-sm">Setup & Onboarding</p>
+                    </div>
+                    <div class="p-6 card-shadow bg-white text-center transition-all duration-300 card-hover">
+                        <h3 class="text-2xl font-bold text-accent-gradient mb-1">24hrs</h3>
+                        <p class="text-gray-600 text-sm">Verification Process</p>
+                    </div>
+                    <div class="p-6 card-shadow bg-white text-center transition-all duration-300 card-hover">
+                        <h3 class="text-2xl font-bold text-accent-blue mb-1">₹0</h3>
+                        <p class="text-gray-600 text-sm">Monthly Subscription</p>
+                    </div>
+                </div>
+
+                <!-- Application Form -->
+                <form class="max-w-2xl mx-auto text-left space-y-6 animate-on-scroll animate-delay-300 p-6 card-shadow bg-white">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="full-name" class="block text-gray-700 font-medium mb-1">Full Name <span class="text-red-500">*</span></label>
+                            <input type="text" id="full-name" name="full-name" placeholder="Enter your full name" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-accent-blue focus:border-accent-blue transition-colors">
+                        </div>
+                        <div>
+                            <label for="company-name" class="block text-gray-700 font-medium mb-1">Company Name <span class="text-red-500">*</span></label>
+                            <input type="text" id="company-name" name="company-name" placeholder="Enter company name" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-accent-blue focus:border-accent-blue transition-colors">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="gst-number" class="block text-gray-700 font-medium mb-1">GST Number <span class="text-red-500">*</span></label>
+                            <input type="text" id="gst-number" name="gst-number" placeholder="Enter GST number" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-accent-blue focus:border-accent-blue transition-colors">
+                        </div>
+                        <div>
+                            <label for="contact-number" class="block text-gray-700 font-medium mb-1">Contact Number <span class="text-red-500">*</span></label>
+                            <input type="tel" id="contact-number" name="contact-number" placeholder="Enter contact number" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-accent-blue focus:border-accent-blue transition-colors">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="id-document" class="block text-gray-700 font-medium mb-1">Upload ID Document <span class="text-red-500">*</span></label>
+                            <div class="flex flex-col items-center justify-center border-2 border-gray-300 border-dashed rounded-lg p-6 h-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-gray-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                </svg>
+                                <p class="text-gray-500 text-sm text-center">Click to upload PAN Card, Aadhaar, or Passport</p>
+                                <p class="text-gray-400 text-xs text-center mt-1">(PDF, JPG, PNG | MAX 5MB)</p>
+                                <label for="id-document" class="mt-4 px-6 py-2 bg-gray-100 rounded-full font-medium text-gray-600 hover:bg-gray-200 cursor-pointer transition-colors">
+                                    Choose File
+                                </label>
+                                <input type="file" id="id-document" name="id-document" class="hidden">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="photo" class="block text-gray-700 font-medium mb-1">Upload Your Photo <span class="text-red-500">*</span></label>
+                            <div class="flex flex-col items-center justify-center border-2 border-gray-300 border-dashed rounded-lg p-6 h-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-gray-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                </svg>
+                                <p class="text-gray-500 text-sm text-center">Upload a clear photo of yourself</p>
+                                <p class="text-gray-400 text-xs text-center mt-1">(JPG, PNG | MAX 2MB)</p>
+                                <label for="photo" class="mt-4 px-6 py-2 bg-gray-100 rounded-full font-medium text-gray-600 hover:bg-gray-200 cursor-pointer transition-colors">
+                                    Choose File
+                                </label>
+                                <input type="file" id="photo" name="photo" class="hidden">
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="flex items-start mt-6">
+                        <input type="checkbox" id="terms" name="terms" class="mt-1 h-4 w-4 text-accent-blue rounded border-gray-300 focus:ring-accent-blue">
+                        <label for="terms" class="ml-2 block text-gray-600 text-sm">
+                            I agree to the <a href="#" class="text-accent-blue font-medium hover:underline">Terms of Service</a> and <a href="#" class="text-accent-blue font-medium hover:underline">Privacy Policy</a>. I understand that Sayzo will verify my documents and business information.
+                        </label>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 text-lg font-bold rounded-full shadow-lg bg-accent-blue text-accent-gradient hover:text-accent-gradient transition-all duration-300 transform hover:scale-105 border-2 border-accent-blue">
+                        Submit Application
+                    </button>
+                </form>
+
+                <!-- Contact Info -->
+                <div class="mt-12 text-center text-gray-600 text-sm animate-on-scroll">
+                    <p>Need help? Contact our onboarding team at <a href="mailto:onboarding@sayzo.co" class="text-accent-blue font-medium hover:underline">onboarding@sayzo.co</a> or call <span class="font-bold">+91 12345 67890</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Section: Built on Trust & Security -->
+        <section class="py-16 md:py-24">
+            <div class="max-w-screen-xl mx-auto px-6">
+                <div class="md:flex md:space-x-12 items-center justify-center">
+                    <!-- Dashboard Panel Placeholder - replaced with Unsplash image -->
+                    <div class="w-full md:w-1/2 mb-8 md:mb-0 animate-on-scroll card-shadow overflow-hidden rounded-2xl">
+                        <img src="https://i.pinimg.com/originals/0c/84/5e/0c845e2857bbb47bec9dad40c2222ada.gif" alt="A laptop displaying a modern dashboard" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- Trust & Security Details -->
+                    <div class="w-full md:w-1/2 animate-on-scroll animate-delay-200">
+                        <span class="text-sm font-bold text-accent-gradient">For Trust & Security</span>
+                        <h2 class="text-3xl font-extrabold text-gray-900 mb-4">Built on Trust & Security</h2>
+                        <p class="text-gray-600 mb-8 max-w-xl">Every aspect of our platform is designed to build confidence between buyers and sellers.</p>
+                        
+                        <div class="space-y-6">
+                            <!-- Trust Point 1 - new icon -->
+                            <div class="flex items-start gap-4">
+                                <span class="p-3 rounded-full bg-gray-100 text-accent-gradient">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check"><path d="M20 13c0 5-2 9-8 9s-8-4-8-9V5l8-3 8 3z"/><path d="m9 12 2 2 4-4"/></svg>
+                                </span>
+                                <div>
+                                    <h3 class="text-lg font-bold text-gray-900">ISO Certified Platform</h3>
+                                    <p class="text-gray-600 text-sm">Following international security and governance standards</p>
+                                </div>
+                            </div>
+                            <!-- Trust Point 2 - new icon -->
+                            <div class="flex items-start gap-4">
+                                <span class="p-3 rounded-full bg-gray-100 text-accent-gradient">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-fingerprint"><path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 0 1 8 4"/><path d="M5 13a5 5 0 0 1 8 0"/><path d="M17.76 16.5a.24.24 0 0 1-.36.31C17.13 16.65 16 16 16 16"/><path d="M11 19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1"/><path d="M12 9h4c.8 0 1.5.7 1.5 1.5v3c0 .8-.7 1.5-1.5 1.5"/><path d="M16 8v-1c0-1.5-.5-2-2-2"/></svg>
+                                </span>
+                                <div>
+                                    <h3 class="text-lg font-bold text-gray-900">GST Verification</h3>
+                                    <p class="text-gray-600 text-sm">All sellers and buyers are government registered</p>
+                                </div>
+                            </div>
+                            <!-- Trust Point 3 - new icon -->
+                            <div class="flex items-start gap-4">
+                                <span class="p-3 rounded-full bg-gray-100 text-accent-gradient">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                </span>
+                                <div>
+                                    <h3 class="text-lg font-bold text-gray-900">10,000+ Active Sellers</h3>
+                                    <p class="text-gray-600 text-sm">Growing community of trusted manufacturers</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+               <!-- Section: Built for B2B Sellers -->
+               <section class="py-16 md:py-24 bg-gray-50">
+                <div class="max-w-screen-xl mx-auto px-6">
+                    <div class="text-center mb-12 animate-on-scroll">
+                        <span class="text-sm font-bold text-accent-gradient">Platform Capabilities</span>
+                        <h2 class="text-3xl font-extrabold text-gray-900 mt-2">Built for B2B Sellers</h2>
+                        <p class="text-gray-600 mt-2 max-w-3xl mx-auto">Tools you need for high-value, repeat B2B transactions — from lead to invoice to payout.</p>
+                    </div>
+    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Feature 1 -->
+                        <div class="p-6 bg-white rounded-2xl card-shadow transition-all duration-300 card-hover animate-on-scroll animate-delay-100">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="h-10 w-10 flex items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
+                                    <!-- clipboard list icon -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h8"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14h6"/><path d="M9 10h6"/><path d="M5 8v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/></svg>
+                                </span>
+                                <h3 class="font-semibold text-gray-900">RFQ & Negotiations</h3>
+                            </div>
+                            <p class="text-gray-600 text-sm">Structured Request-for-Quote workflow with buyer chat, attachments, and approval steps.</p>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <span class="px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-700 border border-gray-200">RFQ</span>
+                                <span class="px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-700 border border-gray-200">MOQ</span>
+                            </div>
+                        </div>
+    
+                        <!-- Feature 2 -->
+                        <div class="p-6 bg-white rounded-2xl card-shadow transition-all duration-300 card-hover animate-on-scroll animate-delay-200">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="h-10 w-10 flex items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
+                                    <!-- shield dollar icon -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7c0 7-8 11-8 11S4 14 4 7V5l8-3 8 3z"/><path d="M9.5 9a2.5 2.5 0 1 0 0 5H12"/><path d="M12 6v12"/></svg>
+                                </span>
+                                <h3 class="font-semibold text-gray-900">Escrow & Net Terms</h3>
+                            </div>
+                            <p class="text-gray-600 text-sm">Secure payouts via escrow, with optional Net 15/30 terms for qualified buyers.</p>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <span class="px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-700 border border-gray-200">Escrow</span>
+                                <span class="px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-700 border border-gray-200">Credit</span>
+                            </div>
+                        </div>
+    
+                        <!-- Feature 3 -->
+                        <div class="p-6 bg-white rounded-2xl card-shadow transition-all duration-300 card-hover animate-on-scroll animate-delay-300">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="h-10 w-10 flex items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
+                                    <!-- truck icon -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M14 17h1a3 3 0 1 0 6 0h1v-5l-3-3h-5z"/><circle cx="5" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg>
+                                </span>
+                                <h3 class="font-semibold text-gray-900">PAN India Logistics</h3>
+                            </div>
+                            <p class="text-gray-600 text-sm">Contracted rates, insured shipments, and live tracking all the way to buyer delivery.</p>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <span class="px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-700 border border-gray-200">Insured</span>
+                                <span class="px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-700 border border-gray-200">Tracking</span>
+                            </div>
+                        </div>
+    
+                        <!-- Feature 4 -->
+                        <div class="p-6 bg-white rounded-2xl card-shadow transition-all duration-300 card-hover animate-on-scroll animate-delay-400">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="h-10 w-10 flex items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
+                                    <!-- users icon -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                </span>
+                                <h3 class="font-semibold text-gray-900">Team Access & Roles</h3>
+                            </div>
+                            <p class="text-gray-600 text-sm">Invite your sales, finance and ops teams with role-based permissions.</p>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <span class="px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-700 border border-gray-200">Multi-user</span>
+                                <span class="px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-700 border border-gray-200">RBAC</span>
+                            </div>
+                        </div>
+    
+                        <!-- Feature 5 -->
+                        <div class="p-6 bg-white rounded-2xl card-shadow transition-all duration-300 card-hover animate-on-scroll animate-delay-500">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="h-10 w-10 flex items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
+                                    <!-- file-text icon -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+                                </span>
+                                <h3 class="font-semibold text-gray-900">GST Invoicing & Catalog</h3>
+                            </div>
+                            <p class="text-gray-600 text-sm">Maintain product catalogs with GST-inclusive pricing and auto-generated invoices.</p>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <span class="px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-700 border border-gray-200">Catalog</span>
+                                <span class="px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-700 border border-gray-200">GST</span>
+                            </div>
+                        </div>
+    
+                        <!-- Feature 6 -->
+                        <div class="p-6 bg-white rounded-2xl card-shadow transition-all duration-300 card-hover animate-on-scroll animate-delay-600">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="h-10 w-10 flex items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
+                                    <!-- activity/analytics icon -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                                </span>
+                                <h3 class="font-semibold text-gray-900">Order Tracking & SLA</h3>
+                            </div>
+                            <p class="text-gray-600 text-sm">Promised lead times with SLA monitoring from order to payout.</p>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <span class="px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-700 border border-gray-200">SLA</span>
+                                <span class="px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-700 border border-gray-200">Tracking</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        <!-- New Section: Earn More. Risk Less. -->
+        <section class="py-16 md:py-24 bg-gray-50">
+            <div class="max-w-screen-xl mx-auto px-6 text-center animate-on-scroll">
+                <span class="text-sm font-bold text-accent-gradient">Max Your Income</span>
+                <h2 class="text-3xl font-extrabold text-gray-900 mt-2">Earn More. Risk Less.</h2>
+                <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Maximize your revenue potential while minimizing financial risks through our comprehensive seller benefits.</p>
+
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Benefit Card 1 - replaced with Unsplash image -->
+                    <div class="p-6 transition-all duration-300 card-hover card-shadow animate-on-scroll animate-delay-100 bg-white">
+                        <div class="w-full h-48 rounded-lg overflow-hidden mb-4">
+                            <img src="https://aestheticbrokers.com/storage/2025/04/Medical-Spa-by-Aesthetic-Brokers-in-La-Jolla-CA.webp" alt="Two people shaking hands, symbolizing customer retention" class="w-full h-full object-cover">
+                        </div>
+                        <p class="text-gray-600">Repeat Buyers</p>
+                        <h4 class="text-2xl font-bold text-gray-900 mb-2">35% customer retention</h4>
+                        <a href="#" class="mt-2 inline-block text-accent-blue font-medium hover:underline">Learn more &rarr;</a>
+                    </div>
+                    <!-- Benefit Card 2 - replaced with Unsplash image -->
+                    <div class="p-6 transition-all duration-300 card-hover card-shadow animate-on-scroll animate-delay-200 bg-white">
+                        <div class="w-full h-48 rounded-lg overflow-hidden mb-4">
+                             <img src="https://www.getzype.com/wp-content/uploads/2023/05/increase-your-credit-limit-65c1cda819f05-1.webp" class="w-full h-full object-cover">
+                        </div>
+                        <p class="text-gray-600">Increasing Credit Line</p>
+                        <h4 class="text-2xl font-bold text-gray-900 mb-2">Up to ₹50L credit limit</h4>
+                        <a href="#" class="mt-2 inline-block text-accent-blue font-medium hover:underline">Learn more &rarr;</a>
+                    </div>
+                    <!-- Benefit Card 3 - replaced with Unsplash image -->
+                    <div class="p-6 transition-all duration-300 card-hover card-shadow animate-on-scroll animate-delay-300 bg-white">
+                        <div class="w-full h-48 rounded-lg overflow-hidden mb-4">
+                             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLXIeOW-ceSibT1zZXz5UqSO7UKWK_E2JWcg&s" alt="A shield icon, symbolizing payment protection" class="w-full h-full object-cover">
+                        </div>
+                        <p class="text-gray-600">Zero Payment Risk</p>
+                        <h4 class="text-2xl font-bold text-gray-900 mb-2">100% payment protection</h4>
+                        <a href="#" class="mt-2 inline-block text-accent-blue font-medium hover:underline">Learn more &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Seller Performance Stats -->
+                <div class="mt-16 text-center animate-on-scroll">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">Average Seller Performance</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center" id="performance-stats">
+                        <!-- Stat 1 -->
+                        <div class="animate-on-scroll">
+                            <h4 class="text-4xl font-extrabold text-accent-blue mb-2 counter-value" data-target="32">0</h4>
+                            <p class="text-accent-gradient font-semibold">Average Gmv</p>
+                        </div>
+                        <!-- Stat 2 -->
+                        <div class="animate-on-scroll">
+                            <h4 class="text-4xl font-extrabold text-accent-blue mb-2 counter-value" data-target="84">0</h4>
+                            <p class="text-accent-gradient font-semibold">Average Monthly Sales</p>
+                        </div>
+                        <!-- Stat 3 -->
+                        <div class="animate-on-scroll">
+                            <h4 class="text-4xl font-extrabold text-accent-blue mb-2 counter-value" data-target="18">0</h4>
+                            <p class="text-accent-gradient font-semibold">Average Payment Days</p>
+                        </div>
+                        <!-- Stat 4 -->
+                        <div class="animate-on-scroll">
+                            <h4 class="text-4xl font-extrabold text-accent-blue mb-2 counter-value" data-target="94">0</h4>
+                            <p class="text-accent-gradient font-semibold">Order to "Ship & Get Paid"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Section: Success Stories -->
+        <section class="py-16 md:py-24">
+            <div class="max-w-screen-xl mx-auto px-6 text-center">
+                <div class="text-center mb-12 animate-on-scroll">
+                    <span class="text-sm font-bold text-accent-gradient">Our Clients</span>
+                    <h2 class="text-3xl font-extrabold text-gray-900 mt-2">Success Stories from Our Sellers</h2>
+                    <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Hear from manufacturers who've grown their businesses with Sayzo.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Testimonial 1 - replaced with Unsplash image -->
+                    <div class="p-6 text-left card-shadow transition-all duration-300 card-hover animate-on-scroll animate-delay-100 bg-white">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 overflow-hidden rounded-full mr-4">
+                                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d" alt="Portrait of Ritesh Kumar" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">Ritesh Kumar</p>
+                                <p class="text-sm text-gray-500">MD, Steel Manufacturing</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-sm italic">
+                            "Sayzo helped us increase our B2B sales by 200% in 6 months. The access to verified buyers and dedicated relationship manager support made all the difference."
+                        </p>
+                    </div>
+                    <!-- Testimonial 2 - replaced with Unsplash image -->
+                    <div class="p-6 text-left card-shadow transition-all duration-300 card-hover animate-on-scroll animate-delay-200 bg-white">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 overflow-hidden rounded-full mr-4">
+                                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/d/de/Priya_Sharma_%28fictional_character%29.jpg/250px-Priya_Sharma_%28fictional_character%29.jpg" alt="Portrait of Priya Sharma" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">Priya Sharma</p>
+                                <p class="text-sm text-gray-500">CEO, Polymers Manufacturing</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-sm italic">
+                            "The credit facilities and escrow payments have improved our cash flow so much. Now we can take on larger orders without worrying about late payments."
+                        </p>
+                    </div>
+                    <!-- Testimonial 3 - replaced with Unsplash image -->
+                    <div class="p-6 text-left card-shadow transition-all duration-300 card-hover animate-on-scroll animate-delay-300 bg-white">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 overflow-hidden rounded-full mr-4">
+                                <img src="https://pbs.twimg.com/profile_images/1794944607/pic1_400x400.jpg" alt="Portrait of Anil Patel" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">Anil Patel</p>
+                                <p class="text-sm text-gray-500">Founder, PVC Pipes</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-sm italic">
+                            "Our automated order processing and nationwide shipping network have made our delivery times very predictable and reliable."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Community Stats -->
+                <div class="mt-16 text-center animate-on-scroll">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">Join a Growing Community</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center" id="community-stats">
+                        <!-- Stat 1 -->
+                        <div class="animate-on-scroll">
+                            <h4 class="text-4xl font-extrabold text-accent-blue mb-2 counter-value" data-target="5">5.0</h4>
+                            <p class="text-accent-gradient font-semibold">Average Rating</p>
+                        </div>
+                        <!-- Stat 2 -->
+                        <div class="animate-on-scroll">
+                            <h4 class="text-4xl font-extrabold text-accent-blue mb-2 counter-value" data-target="95">0</h4>
+                            <p class="text-accent-gradient font-semibold">Retention Rate</p>
+                        </div>
+                        <!-- Stat 3 -->
+                        <div class="animate-on-scroll">
+                            <h4 class="text-4xl font-extrabold text-accent-blue mb-2 counter-value" data-target="250">0</h4>
+                            <p class="text-accent-gradient font-semibold">Payment Protection</p>
+                        </div>
+                        <!-- Stat 4 -->
+                        <div class="animate-on-scroll">
+                            <h4 class="text-4xl font-extrabold text-accent-blue mb-2 counter-value" data-target="60">0</h4>
+                            <p class="text-accent-gradient font-semibold">Average Onboarding Time</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: How Selling Works on Sayzo -->
+        <section class="py-16 md:py-24 bg-gray-50">
+            <div class="max-w-screen-xl mx-auto px-6 text-center">
+                <div class="text-center mb-12 animate-on-scroll">
+                    <span class="text-sm font-bold text-accent-gradient">How it Works?</span>
+                    <h2 class="text-3xl font-extrabold text-gray-900 mt-2">How Selling Works on Sayzo</h2>
+                    <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Simple 4-step process to start selling and growing your manufacturing business</p>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Step 1 - new icon -->
+                    <div class="flex flex-col items-center text-center p-6 transition-all duration-300 card-hover card-shadow animate-on-scroll animate-delay-100 bg-white">
+                        <span class="p-4 rounded-full bg-gray-100 text-accent-gradient mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-plus"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="16" x2="22" y1="11" y2="11"/></svg>
+                        </span>
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full text-gray-900 font-bold text-sm">1</div>
+                            <h3 class="text-lg font-bold text-gray-900">Create Profile</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">Submit documents, get verified in 24 hours</p>
+                    </div>
+                    <!-- Step 2 - new icon -->
+                    <div class="flex flex-col items-center text-center p-6 transition-all duration-300 card-hover card-shadow animate-on-scroll animate-delay-200 bg-white">
+                        <span class="p-4 rounded-full bg-gray-100 text-accent-gradient mb-4">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                        </span>
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full text-gray-900 font-bold text-sm">2</div>
+                            <h3 class="text-lg font-bold text-gray-900">Get Orders</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">Receive orders from verified buyers</p>
+                    </div>
+                    <!-- Step 3 - new icon -->
+                    <div class="flex flex-col items-center text-center p-6 transition-all duration-300 card-hover card-shadow animate-on-scroll animate-delay-300 bg-white">
+                        <span class="p-4 rounded-full bg-gray-100 text-accent-gradient mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-truck"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-1a1 1 0 0 0-1-1z"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.7a1.7 1.7 0 0 0-1.27-1.62L16 10H8"/><path d="M11 4h5a2 2 0 0 1 2 2v8"/></svg>
+                        </span>
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full text-gray-900 font-bold text-sm">3</div>
+                            <h3 class="text-lg font-bold text-gray-900">Ship & Get Paid</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">Use our logistics network, get paid instantly</p>
+                    </div>
+                    <!-- Step 4 - new icon -->
+                    <div class="flex flex-col items-center text-center p-6 transition-all duration-300 card-hover card-shadow animate-on-scroll animate-delay-400 bg-white">
+                        <span class="p-4 rounded-full bg-gray-100 text-accent-gradient mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bar-chart-2"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+                        </span>
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full text-gray-900 font-bold text-sm">4</div>
+                            <h3 class="text-lg font-bold text-gray-900">Grow Business</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">Scale with credit facilities and repeat orders</p>
+                    </div>
+                </div>
+
+                <div class="max-w-xl mx-auto mt-16 p-6 card-shadow animate-on-scroll animate-delay-500 bg-white">
+                    <h4 class="text-xl font-bold text-gray-900 mb-4">Ready to Start Your Journey?</h4>
+                    <p class="text-gray-600 mb-6">Join thousands of manufacturers already growing their business on Sayzo</p>
+                    <div class="flex justify-center flex-wrap gap-4 text-center text-sm font-medium text-gray-600">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                            Free setup
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-blue-500"></span>
+                            24hr verification
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                            No monthly fees
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Everything You Need to Sell More -->
+        <section class="py-16 md:py-24">
+            <div class="max-w-screen-xl mx-auto px-6 text-center">
+                <div class="text-center mb-12 animate-on-scroll">
+                    <span class="text-sm font-bold text-accent-gradient">One Stop Solution</span>
+                    <h2 class="text-3xl font-extrabold text-gray-900 mt-2">Everything You Need to Sell More</h2>
+                    <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Comprehensive tools and services to help manufacturers grow their business</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                    <!-- Feature Card 1: Verified Seller Badge - new icon -->
+                    <div class="p-6 transition-all duration-300 card-hover card-shadow animate-on-scroll animate-delay-100 bg-white">
+                        <div class="flex justify-center mb-4">
+                            <span class="p-4 rounded-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-badge-check"><path d="M3.85 8.62L12 1L20.15 8.62c.5.47.85 1.1.85 1.78V20c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2v-9.6c0-.68.35-1.31.85-1.78z"/><path d="m9 12 2 2 4-4"/></svg>
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-1">Verified Seller Badge</h3>
+                        <p class="text-gray-600 text-sm">Build trust with verified credentials and reviews</p>
+                    </div>
+                    <!-- Feature Card 2: Relationship Manager - new icon -->
+                    <div class="p-6 transition-all duration-300 card-hover card-shadow animate-on-scroll animate-delay-200 bg-white">
+                        <div class="flex justify-center mb-4">
+                            <span class="p-4 rounded-full text-accent-white">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-handshake"><path d="M12 17v-5m0-6v-3m0 9h3"/><path d="M19 21V4a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v17M5 7h2v2a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2V9"/></svg>
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-1">Relationship Manager</h3>
+                        <p class="text-gray-600 text-sm">Dedicated support for your business growth</p>
+                    </div>
+                    <!-- Feature Card 3: Flexible Payments - new icon -->
+                    <div class="p-6 transition-all duration-300 card-hover card-shadow animate-on-scroll animate-delay-300 bg-white">
+                        <div class="flex justify-center mb-4">
+                            <span class="p-4 rounded-full text-accent-white">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-credit-card"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/><path d="M1 14h22"/><path d="M10 14v6"/><path d="M16 14v6"/></svg>
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-1">Flexible Payments</h3>
+                        <p class="text-gray-600 text-sm">Escrow, credit facilities, and instant settlements</p>
+                    </div>
+                    <!-- Feature Card 4: Nationwide Shipping - new icon -->
+                    <div class="p-6 transition-all duration-300 card-hover card-shadow animate-on-scroll animate-delay-400 bg-white">
+                        <div class="flex justify-center mb-4">
+                            <span class="p-4 rounded-full text-accent-white">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map"><path d="M14.5 4l-5 2-5-2V2l5 2 5-2 5 2v2l-5-2-5 2z"/><path d="M9.5 6v14"/><path d="M14.5 4v14"/><path d="M14.5 18l5-2v-2l-5 2-5-2-5 2v2l5-2z"/></svg>
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-1">Nationwide Shipping</h3>
+                        <p class="text-gray-600 text-sm">Integrated logistics with real-time tracking</p>
+                    </div>
+                    <!-- Feature Card 5: Requirements Board - new icon -->
+                    <div class="p-6 transition-all duration-300 card-hover card-shadow animate-on-scroll animate-delay-500 bg-white">
+                        <div class="flex justify-center mb-4">
+                            <span class="p-4 rounded-full text-accent-white">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clipboard-list"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-1">Requirements Board</h3>
+                        <p class="text-gray-600 text-sm">Access to community buyer requirements</p>
+                    </div>
+                    <!-- Feature Card 6: Factory Inspection - new icon -->
+                    <div class="p-6 transition-all duration-300 card-hover card-shadow animate-on-scroll animate-delay-600 bg-white">
+                        <div class="flex justify-center mb-4">
+                            <span class="p-4 rounded-full text-accent-white">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search-check"><path d="M8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-1">Factory Inspection</h3>
+                        <p class="text-gray-600 text-sm">Professional quality certification services</p>
+                    </div>
+                </div>
+
+                <a href="#" class="mt-8 inline-block px-8 py-3.5 text-accent-gradient font-semibold rounded-full border-2 border-accent-blue hover:bg-accent-blue hover:text-black transition-all duration-300 transform hover:scale-105">
+                    Join 50,000+ verified sellers using these features
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gradient-to-r from-[#0f172a] via-[#111827] to-[#0b1220] text-white py-10 px-6 text-center animate-on-scroll">
+            <div class="max-w-screen-xl mx-auto">
+                <p class="text-sm">&copy; 2025 Sayzo. All rights reserved.</p>
+            </div>
+        </footer>
+    </main>
+    
+    <script>
+        // Intersection Observer for scroll-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    // Stop observing once the element is visible
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 }); // Trigger when 10% of the element is visible
+
+        // Observe all elements with the .animate-on-scroll class
+        document.querySelectorAll('.animate-on-scroll').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Intersection Observer for the number counting animation
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Get all the number counter elements
+                    const counters = entry.target.querySelectorAll('.counter-value');
+                    counters.forEach(counter => {
+                        const target = +counter.getAttribute('data-target');
+                        const speed = 200; // The higher the number, the slower the animation
+
+                        const countUp = () => {
+                            const currentCount = +counter.innerText;
+                            const increment = target / speed;
+
+                            if (currentCount < target) {
+                                counter.innerText = (currentCount + increment).toFixed(1);
+                                setTimeout(countUp, 1);
+                            } else {
+                                counter.innerText = target;
+                            }
+                        };
+                        countUp();
+                    });
+                    // Stop observing the counter section once the animation starts
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 }); // Trigger when 50% of the element is visible
+
+        // Observe the stats sections
+        const statsSection = document.getElementById('stats-section');
+        const performanceStats = document.getElementById('performance-stats');
+        const communityStats = document.getElementById('community-stats');
+        if (statsSection) {
+            counterObserver.observe(statsSection);
+        }
+        if (performanceStats) {
+            counterObserver.observe(performanceStats);
+        }
+        if (communityStats) {
+            counterObserver.observe(communityStats);
+        }
+
+    </script>
+</body>
+</html>
